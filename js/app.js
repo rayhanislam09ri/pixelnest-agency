@@ -40,12 +40,30 @@ if (!db.services || !db.settings) db = structuredClone(seed);
 const save = () => localStorage.setItem(DB_KEY, JSON.stringify(db));
 
 const work = [
-  {title:'FreshCart Grocery',cat:'E-commerce',grad:'linear-gradient(140deg,#2e8b6e,#57b98f)',desc:'Online grocery store with cart, category filter and admin order panel.',result:'+212% online orders in 3 months'},
-  {title:'Sunrise Academy',cat:'Education',grad:'linear-gradient(140deg,#e08a2e,#f2c879)',desc:'School website with course list, admission form and notice board.',result:'Admission enquiries doubled'},
-  {title:'Ember & Moshla',cat:'Hospitality',grad:'linear-gradient(140deg,#b42318,#e0704f)',desc:'Restaurant site with menu search, table reservation and online ordering.',result:'Weekend bookings up 68%'},
-  {title:'NovaCare Clinic',cat:'Health',grad:'linear-gradient(140deg,#2b6cb0,#63b3d9)',desc:'Clinic website with doctor search and appointment booking.',result:'Phone calls for booking down 40%'},
-  {title:'Meghna Travels',cat:'Hospitality',grad:'linear-gradient(140deg,#285e61,#4fb3a9)',desc:'Travel agency site with tour packages and booking requests.',result:'First 50 online bookings in a month'},
-  {title:'Nirman Interiors',cat:'E-commerce',grad:'linear-gradient(140deg,#6b46c1,#9f7aea)',desc:'Interior studio portfolio with project gallery and quote form.',result:'Quote requests up 3x'}
+  {title:'FreshCart Grocery',cat:'E-commerce',grad:'linear-gradient(140deg,#2e8b6e,#57b98f)',desc:'Online grocery store with cart, category filter and admin order panel.',result:'+212% online orders in 3 months',
+   challenge:'A busy Savar grocery shop was taking orders over the phone and losing sales every evening when the line stayed busy.',
+   solution:'We built a mobile-first online store with category browsing, a simple cart, bKash/Nagad payment guidance and an admin panel the owner updates himself.',
+   services:['E-commerce Store','Admin Panel','SEO Setup'],time:'Delivered in 18 days'},
+  {title:'Sunrise Academy',cat:'Education',grad:'linear-gradient(140deg,#e08a2e,#f2c879)',desc:'School website with course list, admission form and notice board.',result:'Admission enquiries doubled',
+   challenge:'Parents queued at the office for admission forms and routine notices, and the school had no way to answer questions after hours.',
+   solution:'A clear school website with course pages, an online admission form, a notice board the office updates in minutes, and a Bangla AI Assistant for common questions.',
+   services:['Business Website','AI Assistant Chatbot','Content Writing'],time:'Delivered in 9 days'},
+  {title:'Ember & Moshla',cat:'Hospitality',grad:'linear-gradient(140deg,#b42318,#e0704f)',desc:'Restaurant site with menu search, table reservation and online ordering.',result:'Weekend bookings up 68%',
+   challenge:'Weekend tables were booked through scattered Facebook messages, and customers kept asking for the menu and prices in comments.',
+   solution:'A warm, photo-led restaurant site with a searchable menu, table reservation form and online ordering, all manageable from one admin panel.',
+   services:['Business Website','Social Media Marketing','Short Video Pack'],time:'Delivered in 11 days'},
+  {title:'NovaCare Clinic',cat:'Health',grad:'linear-gradient(140deg,#2b6cb0,#63b3d9)',desc:'Clinic website with doctor search and appointment booking.',result:'Phone calls for booking down 40%',
+   challenge:'The clinic reception handled every appointment by phone, so lines stayed busy and patients could not check doctor schedules themselves.',
+   solution:'Doctor profiles with search by department, an appointment booking form with confirmation, and clear chamber time and fee information on every profile.',
+   services:['Business Website','Admin Panel','SEO Setup'],time:'Delivered in 10 days'},
+  {title:'Meghna Travels',cat:'Hospitality',grad:'linear-gradient(140deg,#285e61,#4fb3a9)',desc:'Travel agency site with tour packages and booking requests.',result:'First 50 online bookings in a month',
+   challenge:'Tour packages were shared as screenshots in Messenger, with prices changing often and no single place for customers to compare trips.',
+   solution:'Package pages with price, itinerary and photo highlights, a booking request form, and an admin panel to update seasonal prices instantly.',
+   services:['Business Website','Logo & Branding','Content Writing'],time:'Delivered in 12 days'},
+  {title:'Nirman Interiors',cat:'E-commerce',grad:'linear-gradient(140deg,#6b46c1,#9f7aea)',desc:'Interior studio portfolio with project gallery and quote form.',result:'Quote requests up 3x',
+   challenge:'A talented interior studio had beautiful finished projects but no portfolio to show, so every enquiry started from zero trust.',
+   solution:'An elegant project gallery with before/after stories, service pages with starting prices, and a quote form that asks the right questions first.',
+   services:['Business Website','Logo & Branding','Print Design'],time:'Delivered in 8 days'}
 ];
 const packages = [
   {name:'Starter',price:25000,per:'one-time · for new businesses',features:['5-page business website','Mobile-friendly design','Contact form + Google Maps','Basic SEO setup','7 days delivery'],featured:false},
@@ -134,12 +152,52 @@ document.addEventListener('click', e => {
 
 /* ---------- work ---------- */
 function renderWork(filter = 'all'){
-  $('#workGrid').innerHTML = work.filter(w => filter === 'all' || w.cat === filter).map(w => `
+  $('#workGrid').innerHTML = work.map((w, i) => ({w, i}))
+    .filter(({w}) => filter === 'all' || w.cat === filter).map(({w, i}) => `
     <article class="work-card">
       <div class="work-art" style="background:${w.grad}"><small>${esc(w.cat)}</small>${esc(w.title)}</div>
-      <div class="work-body"><h3>${esc(w.title)}</h3><p>${esc(w.desc)}</p><span class="work-result">${esc(w.result)}</span></div>
+      <div class="work-body"><h3>${esc(w.title)}</h3><p>${esc(w.desc)}</p><span class="work-result">${esc(w.result)}</span>
+      <div class="work-actions"><button class="btn btn-ghost btn-small" type="button" data-case="${i}">View Case Study</button></div></div>
     </article>`).join('');
 }
+/* ---------- case study modal ---------- */
+const caseOverlay = $('#caseOverlay');
+let caseReturnFocus = null;
+function openCase(i){
+  const w = work[i]; if (!w) return;
+  caseReturnFocus = document.activeElement;
+  $('#caseArt').style.background = w.grad;
+  $('#caseCat').textContent = w.cat;
+  $('#caseArtTitle').textContent = w.title;
+  $('#caseTitle').textContent = w.title;
+  $('#caseResult').textContent = w.result;
+  $('#caseChallenge').textContent = w.challenge;
+  $('#caseSolution').textContent = w.solution;
+  $('#caseMeta').innerHTML = [...w.services, w.time].map(m => `<li>${esc(m)}</li>`).join('');
+  caseOverlay.hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('#caseClose').focus();
+}
+function closeCase(){
+  caseOverlay.hidden = true;
+  document.body.style.overflow = '';
+  if (caseReturnFocus) caseReturnFocus.focus();
+}
+$('#workGrid').addEventListener('click', e => {
+  const btn = e.target.closest('[data-case]'); if (btn) openCase(+btn.dataset.case);
+});
+$('#caseClose').addEventListener('click', closeCase);
+$('#caseClose2').addEventListener('click', closeCase);
+caseOverlay.addEventListener('click', e => { if (e.target === caseOverlay) closeCase(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !caseOverlay.hidden) closeCase(); });
+$('#caseCta').addEventListener('click', () => {
+  const title = $('#caseTitle').textContent;
+  closeCase();
+  document.getElementById('brief').scrollIntoView({behavior:'smooth'});
+  const details = document.querySelector('#briefForm [name="details"]');
+  if (details && !details.value) details.value = 'I saw the ' + title + ' case study and want something similar for my business.';
+  toast('Tell us about your project — we reply within one working day.');
+});
 $('#workFilters').addEventListener('click', e => {
   const btn = e.target.closest('[data-wfilter]'); if (!btn) return;
   $$('#workFilters .chip').forEach(c => c.classList.toggle('active', c === btn));

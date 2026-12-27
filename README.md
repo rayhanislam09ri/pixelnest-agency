@@ -7,7 +7,7 @@ A premium digital agency website for a Dhaka-based studio offering web design, b
 ## Features
 - Editorial pastel design (Fraunces + Inter), sticky header, announcement bar, animated hero with live counters
 - Services with live search + category filter, prices in taka
-- Portfolio / selected work with category filter and results
+- Portfolio / selected work with category filter, results and a case-study modal (challenge, solution, services, delivery time) on every project
 - Pricing packages + interactive cost estimator
 - 4-step process, client stories slider, team, FAQ accordion
 - Project brief form with validation (Bangladeshi mobile number check)
