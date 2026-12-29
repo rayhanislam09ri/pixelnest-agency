@@ -484,3 +484,23 @@ $('#resetDataBtn').addEventListener('click', () => {
 applySettings();
 renderServices();
 renderWork();
+
+/* ---------- scroll progress + back to top ---------- */
+(function(){
+  var bar = $('#scrollProgress'), btn = $('#backTopBtn');
+  if (!bar || !btn) return;
+  function onScroll(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+    bar.style.width = pct + '%';
+    var show = window.scrollY > 600;
+    btn.hidden = !show;
+    btn.classList.toggle('show', show);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  btn.addEventListener('click', function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
+  });
+  onScroll();
+})();

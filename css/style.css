@@ -340,3 +340,10 @@ label input,label select,label textarea{margin-top:.35rem;font-weight:400}
 
 /* polish: visible keyboard focus */
 :focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+
+/* scroll progress + floating back-to-top */
+.scroll-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--lav,#8b7cf6),#ff7a59);z-index:1200;transition:width .12s linear}
+.back-top{position:fixed;left:1rem;bottom:1rem;z-index:1100;width:3rem;height:3rem;border:0;border-radius:50%;background:#241b3a;color:#fff;font-size:1.25rem;cursor:pointer;box-shadow:0 10px 26px rgba(36,27,58,.35);opacity:0;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease}
+.back-top.show{opacity:1;transform:none}
+.back-top:hover{background:#3a2b5e}
+@media (prefers-reduced-motion:reduce){.scroll-progress,.back-top{transition:none}}
