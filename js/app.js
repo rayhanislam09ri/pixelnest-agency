@@ -253,6 +253,16 @@ $('#faqList').addEventListener('click', e => {
   $$('.faq-item.open').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight = '0'; i.querySelector('.faq-q').setAttribute('aria-expanded', 'false'); });
   if (!open) { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; btn.setAttribute('aria-expanded', 'true'); }
 });
+$('#faqSearch').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  let visible = 0;
+  $$('.faq-item').forEach(item => {
+    const match = !q || item.textContent.toLowerCase().includes(q);
+    item.hidden = !match;
+    if (match) visible++;
+  });
+  $('#faqEmpty').hidden = visible > 0;
+});
 
 /* ---------- brief + newsletter ---------- */
 $('#briefForm').addEventListener('submit', e => {

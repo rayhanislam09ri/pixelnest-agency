@@ -347,3 +347,7 @@ label input,label select,label textarea{margin-top:.35rem;font-weight:400}
 .back-top.show{opacity:1;transform:none}
 .back-top:hover{background:#3a2b5e}
 @media (prefers-reduced-motion:reduce){.scroll-progress,.back-top{transition:none}}
+
+/* FAQ search */
+.faq-search{display:flex;margin:0 auto 1.2rem;max-width:560px}
+.faq-item[hidden]{display:none}
