@@ -514,3 +514,25 @@ renderWork();
   });
   onScroll();
 })();
+
+/* ---------- scrollspy: highlight the nav link for the section in view ---------- */
+(function(){
+  var links = $$('#mainNav a[href^="#"]');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var byId = {};
+  links.forEach(function(a){ byId[a.getAttribute('href').slice(1)] = a; });
+  function setActive(id){
+    links.forEach(function(a){
+      var on = a === byId[id];
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  var seen = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) setActive(en.target.id); });
+  }, {rootMargin: '-40% 0px -55% 0px'});
+  Object.keys(byId).forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) seen.observe(el);
+  });
+})();
